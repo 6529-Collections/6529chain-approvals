@@ -1,0 +1,3 @@
+# sigstore, for checking Medusa's release signature in CI (docs/testing.md#second-fuzzer). CI
+# installs requirements-sigstore.txt, the hash-locked compile of this file.
+sigstore==4.6.0

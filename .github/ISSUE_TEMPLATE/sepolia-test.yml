@@ -1,0 +1,31 @@
+name: Sepolia test report
+description: What happened when you tried the approvals contract on Sepolia, by TESTING.md.
+labels: [sepolia-test]
+body:
+  - type: markdown
+    attributes:
+      value: Use test accounts only. Never paste a private key, a seed phrase or a signature you did not make for this test.
+  - type: dropdown
+    id: step
+    attributes:
+      label: What you tried
+      options:
+        - A Safe approval with a Transaction Builder file
+        - A call that should fail (repeat, delegatecall, zero value)
+        - A call from a browser wallet account directly
+        - Reading the record or the event
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: tx
+    attributes:
+      label: Sepolia transaction hash
+      description: The Ethereum transaction, so others can look at it on a block explorer.
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened
+      description: What you expected, what happened, the gas used, and any message the Safe app or the Transaction Builder showed, word for word.
+    validations:
+      required: true

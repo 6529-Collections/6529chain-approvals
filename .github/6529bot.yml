@@ -1,0 +1,68 @@
+# 6529bot, the review bot. It reads this file from the pull request's base branch, so a change here
+# takes effect after it merges.
+
+version: 1
+enabled: true
+
+reviewKinds:
+  # Kinds a maintainer can ask for with a /6529bot review comment.
+  allowed: [general, followup, security, release-deploy, deploy-actions, glm-swarm, language]
+  # On every new pull request: bugs and tests, the contract's security, the GLM second opinion and
+  # the writing review.
+  initial: [general, security, glm-swarm, language]
+  # After each new push.
+  followup: [followup, language]
+
+commands:
+  enabled: true
+
+# No lanes key: code review uses the bot's central default model.
+
+limits:
+  maxJobsPerDelivery: 8
+
+# Automatic reviews for people with write access. Others get a review when a maintainer asks.
+admission:
+  publicRepoMode: trusted
+  privateRepoMode: trusted
+  draftPrMode: skip
+  trustedPermission: write
+  trustedUsers: []
+  trustedTeams: []
+  trustedOrganizations: []
+  denyUsers: []
+
+budget:
+  mode: enforce
+  defaultEstimatedCostUsd: 2
+  caps:
+    repo:
+      dailyUsd: 60
+      monthlyUsd: 1000
+    pr:
+      dailyUsd: 20
+
+# The writing review: 6529 Writer's language judge, with the release and voices of
+# .6529-writer.json and .github/workflows/writing.yml. Change the three together.
+language:
+  writer: v0.10.2
+  voice: technical
+  voices:
+    "src/**": solidity
+    "SECURITY.md": solidity
+    "STUDY.md": solidity
+    "DESIGN-NOTES.md": solidity
+    "docs/gas.md": solidity
+    "docs/deploying.md": solidity
+    "docs/deployments.md": solidity
+    "docs/security/**": solidity
+    "AGENTS.md": developer
+    "CONTRIBUTING.md": developer
+    "REVIEWING.md": developer
+    "docs/development.md": developer
+    "docs/testing.md": developer
+    ".github/**": developer
+    ".claude/**": developer
+  include: ["**/*.md", "src/**/*.sol"]
+  exclude: [CLAUDE.md, ".claude/skills/**", "docs/security/reviews/**", "lib/**"]
+  uncalibrated: warn

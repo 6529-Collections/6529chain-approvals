@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "chainId": "11155111",
+  "createdAt": 1795910400000,
+  "meta": {
+    "name": "6529 Approvals test: approveTransaction",
+    "description": "One call to 6529 Approvals, kind 1, with example ids that approve no real action. Expected changeId 0x6637a926926497155190aee3c07b3e9aed56befbab4d8bebca249c8a7836aaf8.",
+    "txBuilderVersion": "1.18.0",
+    "createdFromSafeAddress": "",
+    "createdFromOwnerAddress": "",
+    "checksum": "0x486a1525f27c6cce7a0dbdd4ce9b98c9deea1afc41e7b29fe0bab2d77a5e2fd0"
+  },
+  "transactions": [
+    {
+      "to": "0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e",
+      "value": "0",
+      "data": null,
+      "contractMethod": {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "networkId",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "txId",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "signersHash",
+            "type": "bytes32"
+          }
+        ],
+        "name": "approveTransaction",
+        "payable": false
+      },
+      "contractInputsValues": {
+        "networkId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "txId": "0x2222222222222222222222222222222222222222222222222222222222222222",
+        "signersHash": "0x3333333333333333333333333333333333333333333333333333333333333333"
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+# Approvals: Foundry configuration. docs/development.md explains each toolchain choice.
+#
+# The compiler settings decide the deployed code, and so the code hash the 6529 chain pins.
+# Changing any of them, or any byte of src/Approvals.sol, changes the code hash.
+[profile.default]
+src = "src"
+test = "test"
+# test/fork/ runs the Sepolia deployment on a fork and needs SEPOLIA_RPC_URL; the fork profile below
+# runs it. Every other profile leaves it out, so `forge test` needs no network.
+no_match_path = "test/fork/**"
+script = "script"
+out = "out"
+cache_path = "cache"
+libs = ["lib"]
+auto_detect_remappings = false
+remappings = ["forge-std/=lib/forge-std/src/"]
+solc_version = "0.8.37"
+auto_detect_solc = false
+# Cancun opcodes only (PUSH0, MCOPY). Every network the contract is likely to run on has them.
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = false
+# CBOR metadata with an IPFS hash, so Sourcify and Etherscan report an exact match. The metadata
+# hashes the source text, so a comment edit changes the code hash too:
+# test/snapshots/Approvals.code.json pins it.
+bytecode_hash = "ipfs"
+cbor_metadata = true
+extra_output = ["storageLayout"]
+# The tests use SELFDESTRUCT on purpose, to force ether in; its deprecation warning is noise.
+ignored_warnings_from = ["test"]
+# Tests read the committed fixtures and snapshots, and the build's own ABI; nothing writes to disk.
+fs_permissions = [
+    { access = "read", path = "./test/fixtures" },
+    { access = "read", path = "./test/snapshots" },
+    # test_exactlyFourFunctions reads the build's own ABI.
+    { access = "read", path = "./out" },
+]
+
+# Lint the contract and the deploy script; the tests build inputs with deliberate casts.
+[profile.default.lint]
+ignore = ["test/**/*.sol"]
+
+[profile.default.fuzz]
+runs = 10000
+seed = "0x6529"
+
+[profile.default.invariant]
+runs = 256
+depth = 128
+fail_on_revert = true
+show_metrics = true
+
+# Longer campaigns, nightly and before a release: FOUNDRY_PROFILE=deep forge test
+[profile.deep.fuzz]
+runs = 200000
+
+[profile.deep.invariant]
+runs = 2048
+depth = 256
+fail_on_revert = true
+show_metrics = true
+
+# Fewer cases for `forge coverage`, which instruments and reruns every test.
+[profile.lite]
+out = "out-lite"
+cache_path = "cache-lite"
+
+[profile.lite.fuzz]
+runs = 256
+
+[profile.lite.invariant]
+runs = 16
+depth = 64
+
+# Halmos (test/symbolic/) builds with ASTs into its own directories. halmos.toml points at them.
+[profile.halmos]
+out = "out-halmos"
+cache_path = "cache-halmos"
+
+# The fork tests (docs/testing.md#live-networks): FOUNDRY_PROFILE=fork with SEPOLIA_RPC_URL set.
+[profile.fork]
+match_path = "test/fork/**"
+no_match_path = "test/fork/none/**"
+
+[fmt]
+line_length = 120
+tab_width = 4
+bracket_spacing = false
+# The source text is part of the code hash (the metadata hashes it), so `forge fmt` leaves src/ as
+# it was reviewed. CI checks the formatting of everything else.
+ignore = ["src/**/*.sol"]

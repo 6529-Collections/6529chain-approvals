@@ -1,0 +1,44 @@
+{
+  "writer": "0.10.2",
+  "default_voice": "technical",
+  "voices": {
+    "src/**": "solidity",
+    "SECURITY.md": "solidity",
+    "STUDY.md": "solidity",
+    "DESIGN-NOTES.md": "solidity",
+    "docs/gas.md": "solidity",
+    "docs/deploying.md": "solidity",
+    "docs/deployments.md": "solidity",
+    "docs/security/**": "solidity",
+    "AGENTS.md": "developer",
+    "CONTRIBUTING.md": "developer",
+    "REVIEWING.md": "developer",
+    "docs/development.md": "developer",
+    "docs/testing.md": "developer",
+    ".github/**": "developer",
+    ".claude/**": "developer"
+  },
+  "frozen": {
+    "CLAUDE.md": "One line that includes AGENTS.md.",
+    "docs/security/reviews/": "Each independent review's report, kept as its reviewer wrote it.",
+    "lib/": "forge-std and safe-smart-account, git submodules this repository does not edit.",
+    ".claude/skills/6529-writer/SKILL.md": "Copied unchanged from the 6529 Writer release; 6529 Writer checks it in its own repository."
+  },
+  "false_claims": [
+    {
+      "claim": "\\baudited\\b",
+      "why": "The approvals contract has had independent reviews in this repository and no external audit."
+    },
+    {
+      "claim": "\\baudit (is|was) (planned|scheduled|booked|coming|underway|in progress)\\b|\\b(upcoming|planned|scheduled|pending) audit\\b",
+      "why": "No external audit of the approvals contract is planned."
+    },
+    {
+      "claim": "\\b(contract|Approvals|it) (is|was|has been|now) (deployed|live|running|launched|released) (on|to) (ethereum )?mainnet\\b|\\b(deployed|live) on (ethereum )?mainnet\\b",
+      "why": "The only deployment is on Sepolia; the contract is not deployed on Ethereum mainnet."
+    }
+  ],
+  "raise": [
+    "false-claim"
+  ]
+}

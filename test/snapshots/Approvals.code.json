@@ -1,0 +1,17 @@
+{
+  "compiler": "0.8.37+commit.f401782d",
+  "evmVersion": "cancun",
+  "immutableSelf": [
+    {
+      "length": 32,
+      "start": 489
+    }
+  ],
+  "initCodeHash": "0x0215b564ccdaa5cb5c6be4f4b2e5035e5ce135d1b8e3f4f8ff13f02c9f2e6e0d",
+  "initCodeLength": 1094,
+  "metadataLength": 53,
+  "note": "The deployed runtime holds the contract's own address at immutableSelf. Write the address there to get the deployed code hash.",
+  "optimizerRuns": 200,
+  "runtimeHashWithSelfZeroed": "0x15a670bb087cca9d925500201d9f269a1426c616a376e738269a1c040623daf6",
+  "runtimeLength": 1051
+}

@@ -1,0 +1,282 @@
+name: CI
+
+# Every layer in docs/testing.md that runs in minutes. The long campaigns are in nightly.yml.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  MEDUSA_VERSION: v1.5.1
+
+jobs:
+  tools:
+    name: Tool unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      - name: Checkers report the faults they look for
+        run: python -m unittest tools.test_tools
+
+  contracts:
+    name: Format, build, test and snapshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      # The pinned release, by its exact URL and SHA-256, with the download retried.
+      - name: Install Foundry
+        uses: ./.github/actions/install-foundry
+
+      - name: Format
+        # foundry.toml leaves src/ out: its text is part of the code hash.
+        run: forge fmt --check
+
+      - name: Build
+        run: forge build --sizes
+
+      - name: Lint
+        # foundry.toml lints src/ and script/ and leaves out the tests. Plain `forge lint` exits 0
+        # on findings; --deny notes makes any finding fail the step.
+        run: forge lint --deny notes
+
+      - name: ABI, storage layout and code snapshots
+        run: python tools/snapshots.py --check
+
+      - name: Every path of the runtime, the event included
+        # tools/prove_runtime.py runs the build's runtime, at its CREATE2 address, symbolically.
+        run: python tools/prove_runtime.py
+
+      - name: Vectors match the design's formulas
+        run: python tools/make_vectors.py --check
+
+      - name: Tester files match the deployment address
+        run: python tools/make_tx_builder.py --check
+
+      - name: Documents give this build's address and hashes
+        run: python tools/check_addresses.py
+
+      - name: Placement fixture reproduces on a fresh Anvil
+        run: |
+          anvil --port 8545 --timestamp 1767225600 > anvil.log 2>&1 &
+          for _ in $(seq 1 30); do cast chain-id --rpc-url http://localhost:8545 > /dev/null 2>&1 && break; sleep 1; done
+          python tools/make_placement.py --rpc http://localhost:8545
+          git diff --exit-code test/fixtures/approvals-placement.json
+
+      - name: Test
+        run: forge test
+
+      - name: Gas snapshot
+        # Fuzz and invariant tests are left out; their gas depends on the inputs drawn. So is
+        # test_exactlyFourFunctions, whose gas depends on the size of the build artifact it reads.
+        run: forge snapshot --check --no-match-test "^(testFuzz_|invariant_|test_exactlyFourFunctions)"
+
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      # The pinned release, by its exact URL and SHA-256, with the download retried.
+      - name: Install Foundry
+        uses: ./.github/actions/install-foundry
+
+      - name: Every line, statement, branch and function of src/
+        run: python tools/check_coverage.py
+
+  slither:
+    name: Slither
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      # The pinned release, by its exact URL and SHA-256, with the download retried.
+      - name: Install Foundry
+        uses: ./.github/actions/install-foundry
+
+      - name: Install Slither
+        run: python -m pip install --disable-pip-version-check --require-hashes -r requirements-tools.txt
+
+      - name: Slither
+        # Fails on any finding, of any impact, without its row in docs/security/slither-triage.md.
+        run: python tools/check_slither.py
+
+  halmos:
+    name: Halmos
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      # The pinned release, by its exact URL and SHA-256, with the download retried.
+      - name: Install Foundry
+        uses: ./.github/actions/install-foundry
+
+      - name: Install Halmos
+        run: python -m pip install --disable-pip-version-check --require-hashes -r requirements-symbolic.txt
+
+      - name: Prove
+        # halmos.toml sets the build directory of this profile, the calldata lengths and the loop
+        # bound.
+        env:
+          FOUNDRY_PROFILE: halmos
+        run: halmos --contract ApprovalsSymbolicTest
+
+  medusa:
+    name: Medusa, 5 minutes
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      # The pinned release, by its exact URL and SHA-256, with the download retried.
+      - name: Install Foundry
+        uses: ./.github/actions/install-foundry
+
+      - name: Install crytic-compile
+        run: python -m pip install --disable-pip-version-check --require-hashes -r requirements-tools.txt
+
+      - name: Install Medusa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Medusa signs each release asset with Sigstore and publishes the bundle beside it. Its
+        # ci.yml workflow builds and signs the release: the v1.5.1 certificate names
+        # ci.yml@refs/tags/v1.5.1. Check the certificate again when MEDUSA_VERSION changes.
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes -r requirements-sigstore.txt
+          gh release download "$MEDUSA_VERSION" --repo crytic/medusa --pattern 'medusa-linux-x64.tar.gz*'
+          python -m sigstore verify identity \
+            --bundle medusa-linux-x64.tar.gz.sigstore.json \
+            --cert-identity "https://github.com/crytic/medusa/.github/workflows/ci.yml@refs/tags/$MEDUSA_VERSION" \
+            --cert-oidc-issuer https://token.actions.githubusercontent.com \
+            medusa-linux-x64.tar.gz
+          tar -xzf medusa-linux-x64.tar.gz
+          sudo install medusa /usr/local/bin/medusa
+          medusa --version
+
+      - name: Fuzz for 5 minutes
+        # medusa.json holds the settings; the nightly campaign runs 30 minutes with a corpus.
+        run: medusa fuzz --timeout 300
+
+  locks:
+    name: Lock files match their inputs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      - name: Compile each requirements-*.in again and compare
+        # uv from its own hash-locked file; check_locks.py compares packages, versions and hashes.
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes -r requirements-uv.txt
+          python tools/check_locks.py
+
+  reproducible:
+    name: Same build on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          # setup-python has no 3.12.13 build for macOS arm64 or Windows; the tools need only 3.12.
+          python-version: "3.12"
+
+      # The pinned release, by its exact URL and SHA-256, with the download retried.
+      - name: Install Foundry
+        uses: ./.github/actions/install-foundry
+
+      - name: Build and compare with the reviewed snapshots
+        # The init code hash and runtime must equal test/snapshots/ on every platform: the
+        # metadata hashes the source text, and .gitattributes checks it out with LF endings.
+        run: |
+          forge build
+          python tools/snapshots.py --check
+          python tools/check_addresses.py

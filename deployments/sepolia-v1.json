@@ -1,0 +1,51 @@
+{
+  "$comment": "Deployment record of the 6529 chain approvals contract on Sepolia, written by the operator on 2026-11-30. Chain facts can be checked against Sepolia; process facts are the operator's statement. docs/deployments.md describes the deployment.",
+  "chainId": 11155111,
+  "chain": "Sepolia",
+  "contract": {
+    "repository": "6529-Collections/6529chain-approvals",
+    "tag": null,
+    "tagCommit": "a56e2b7897cb5803b7be8986c9135c3c9ac7c535",
+    "compiler": "0.8.37+commit.f401782d",
+    "evmVersion": "cancun",
+    "optimizerRuns": 200,
+    "initCodeHash": "0xd4d3c76e634f4283d8870dec815762b6710ae8072a18deff3b4daaa031c29cef",
+    "runtimeHashWithSelfZeroed": "0x65a32c2fcbd514d59cebfea6edfb6c41d4e1ffee58f1b1d75b9ee77e99d46b00",
+    "runtimeBytes": 959
+  },
+  "address": "0x9B34487efDC7796998AB13635B832dD83b2b6b5E",
+  "codeHash": "0xb234e1d2ac22b530bd2e7a937b02ce58ca99990d349bb12613c6a642bfd4ccb4",
+  "deployment": {
+    "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "salt": "0x363db74f6e91fe1984d3479730e3f0b467970ff839e60b50e66052dbc31638b4",
+    "saltName": "6529chain.approvals.v1",
+    "releaseRecord": "No release tag yet. The approved values are those of commit a56e2b7, which the independent review of that commit recomputed, and which docs/deployments.md and test/snapshots/ give at that commit.",
+    "predictedAddress": "0x9B34487efDC7796998AB13635B832dD83b2b6b5E",
+    "predictedCodeHash": "0xb234e1d2ac22b530bd2e7a937b02ce58ca99990d349bb12613c6a642bfd4ccb4",
+    "sender": {
+      "address": "0x26A3f4505145b5E6164260cc868e50ddd9863697",
+      "kind": "key: a shared 6529 Sepolia test deployer, with no power over the contract, which has no owner"
+    },
+    "approvals": {
+      "APPROVALS_SALT": "0x363db74f6e91fe1984d3479730e3f0b467970ff839e60b50e66052dbc31638b4",
+      "APPROVALS_CHAIN_ID": "11155111",
+      "APPROVALS_EXPECTED_ADDRESS": "0x9B34487efDC7796998AB13635B832dD83b2b6b5E",
+      "APPROVALS_EXPECTED_INIT_CODE_HASH": "0xd4d3c76e634f4283d8870dec815762b6710ae8072a18deff3b4daaa031c29cef"
+    },
+    "forge": {
+      "version": "1.7.1",
+      "command": "forge script script/Deploy.s.sol --rpc-url <Sepolia RPC> --broadcast --slow --skip-simulation --gas-estimate-multiplier 110 --sender 0x26A3f4505145b5E6164260cc868e50ddd9863697 <keystore flags added by the operator's signer>"
+    },
+    "transaction": "0x413869b4f2d99c523c1fc200b36407d5598db737f84a207abf01701a3c4b1ab4",
+    "block": 12242969,
+    "blockHash": "0xab14ed6f19fdd9eb6d4a87a2882ecbb95815dc76c161e842bfdbe782bc7fc0b5",
+    "gasUsed": 1694720,
+    "checkedAfter": "check(bytes32) passed after the deployment and printed the code hash above; cast code at the address hashed to the same value and is 959 bytes. Both read through the same public endpoint the deployment used.",
+    "sourceVerification": {
+      "sourcify": "not verified",
+      "blockscout": "not verified",
+      "etherscan": "not verified"
+    },
+    "notes": "Before sending: the checkout was commit a56e2b7 with no local changes and the pinned submodules; the snapshots, tools/check_addresses.py and DeployTest passed; the CREATE2 deployer's code hash was the canonical one; the address had no code; the deployer's pending nonce equalled its latest (774). One transaction was sent. Its 1,694,720 gas is Sepolia's figure under the Glamsterdam rules; the same deployment used 261,470 gas on a local Anvil under the Osaka rules. Source verification is held: it publishes the source while the repository is private."
+  }
+}

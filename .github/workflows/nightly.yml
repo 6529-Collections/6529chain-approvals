@@ -1,0 +1,199 @@
+name: Nightly
+
+# The long campaigns: deep fuzzing and invariants with a fresh seed, the Halmos proofs over every
+# calldata length, 30 minutes of Medusa and the full mutation campaign. docs/testing.md describes
+# each.
+on:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  MEDUSA_VERSION: v1.5.1
+
+jobs:
+  deep:
+    name: Deep fuzz and invariants
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      # The pinned release, by its exact URL and SHA-256, with the download retried.
+      - name: Install Foundry
+        uses: ./.github/actions/install-foundry
+
+      - name: Test with the deep profile and a fresh seed
+        # foundry.toml fixes the seed for pull requests; each night draws new inputs. The seed is
+        # printed, so a failure replays with FOUNDRY_FUZZ_SEED=<seed> FOUNDRY_PROFILE=deep forge test.
+        env:
+          FOUNDRY_PROFILE: deep
+        run: |
+          FOUNDRY_FUZZ_SEED="0x$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+          export FOUNDRY_FUZZ_SEED
+          echo "Fuzz seed: $FOUNDRY_FUZZ_SEED"
+          forge test
+
+  symbolic:
+    name: Halmos, every calldata length
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      # The pinned release, by its exact URL and SHA-256, with the download retried.
+      - name: Install Foundry
+        uses: ./.github/actions/install-foundry
+
+      - name: Install Halmos
+        run: python -m pip install --disable-pip-version-check --require-hashes -r requirements-symbolic.txt
+
+      - name: Prove for every calldata length from 0 to 260 bytes
+        # CI proves the lengths halmos.toml lists; this run takes every length, and every trailing
+        # length from 0 to 192 bytes after a whole approve call.
+        env:
+          FOUNDRY_PROFILE: halmos
+        run: |
+          halmos --contract ApprovalsSymbolicTest \
+            --array-lengths "data={$(seq -s, 0 260)},trailing={$(seq -s, 0 192)}"
+
+  medusa:
+    name: Medusa, 30 minutes
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      # The pinned release, by its exact URL and SHA-256, with the download retried.
+      - name: Install Foundry
+        uses: ./.github/actions/install-foundry
+
+      - name: Install crytic-compile
+        run: python -m pip install --disable-pip-version-check --require-hashes -r requirements-tools.txt
+
+      - name: Install Medusa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # The same check as in ci.yml: the Sigstore bundle beside the release asset must name
+        # Medusa's ci.yml workflow at the release tag.
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes -r requirements-sigstore.txt
+          gh release download "$MEDUSA_VERSION" --repo crytic/medusa --pattern 'medusa-linux-x64.tar.gz*'
+          python -m sigstore verify identity \
+            --bundle medusa-linux-x64.tar.gz.sigstore.json \
+            --cert-identity "https://github.com/crytic/medusa/.github/workflows/ci.yml@refs/tags/$MEDUSA_VERSION" \
+            --cert-oidc-issuer https://token.actions.githubusercontent.com \
+            medusa-linux-x64.tar.gz
+          tar -xzf medusa-linux-x64.tar.gz
+          sudo install medusa /usr/local/bin/medusa
+          medusa --version
+
+      - name: Restore the corpus
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: medusa-corpus
+          key: medusa-corpus-${{ github.run_id }}
+          restore-keys: medusa-corpus-
+
+      - name: Fuzz for 30 minutes
+        run: medusa fuzz --timeout 1800
+
+  mutation:
+    name: Mutation campaign (${{ matrix.mutator }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        # The mutators in tools/check_mutants.py, one runner each.
+        mutator: [AOR, ASOR, BOR, CR, FHR, LIR, LOR, MIA, MVIE, MVIV, MWA, ROR, RR, SBR, UOR]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      # The pinned release, by its exact URL and SHA-256, with the download retried.
+      - name: Install Foundry
+        uses: ./.github/actions/install-foundry
+
+      - name: Install Slither
+        run: python -m pip install --disable-pip-version-check --require-hashes -r requirements-tools.txt
+
+      - name: Mutate
+        env:
+          MUTATOR: ${{ matrix.mutator }}
+        run: python tools/check_mutants.py --run --mutators "$MUTATOR" --no-check --log "mutation-$MUTATOR.log"
+
+      - name: Keep the log
+        # Also when the run failed: the log says why.
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: mutation-${{ matrix.mutator }}
+          path: mutation-${{ matrix.mutator }}.log
+
+  mutation-check:
+    name: Mutation triage
+    needs: mutation
+    # Also when a shard failed, so the check names the shard and checks the logs that exist.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.13"
+
+      - name: Fetch the logs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: mutation-*
+          merge-multiple: true
+
+      - name: Check every survivor is triaged
+        # Fails on any surviving mutant without a row in docs/security/mutation-triage.md.
+        run: |
+          cat mutation-*.log > mutation_campaign.log
+          python tools/check_mutants.py --log mutation_campaign.log

@@ -1,0 +1,11 @@
+name: Install Foundry
+description: >-
+  Downloads the pinned Foundry release for this runner, checks the archive against its pinned
+  SHA-256, and puts forge, cast and anvil on the PATH. install.sh says how to change the release.
+
+runs:
+  using: composite
+  steps:
+    - name: Download, check and unpack the pinned release
+      shell: bash
+      run: bash "${GITHUB_ACTION_PATH}/install.sh"

@@ -1,0 +1,12 @@
+# Halmos settings for the symbolic proofs in test/symbolic/ (docs/testing.md#symbolic-proofs).
+# Run with FOUNDRY_PROFILE=halmos, which builds into out-halmos/ with ASTs.
+[global]
+forge-build-out = "out-halmos"
+# `data`: any calldata of each of these lengths. Empty, part of a selector, a selector alone, one
+# to four argument words, each also one byte short, and longer calls up to 260 bytes, past every
+# call the contract takes. The nightly workflow runs every length from 0 to 260.
+# `trailing`: any bytes of each of these lengths after a whole approve call, so the call reaches
+# 164, 196, 260 and more bytes for each kind.
+array-lengths = "data={0,2,4,35,36,67,68,99,100,131,132,163,164,196,260},trailing={0,1,32,64,96,128,160,192}"
+# Above the 16 base slots the proofs search one by one (BASES in ApprovalsSymbolic.t.sol).
+loop = 20

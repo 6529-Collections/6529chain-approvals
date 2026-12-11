@@ -1,0 +1,24 @@
+name: Writing
+
+# 6529 Writer checks every page .6529-writer.json names, in the voice it gives each one. Strict hits
+# fail this job and flagged hits show as warnings. To move to a later release, change the commit and
+# tag here, "writer" in .6529-writer.json, "language.writer" in .github/6529bot.yml and the install
+# line in AGENTS.md together.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  writing:
+    # The reusable workflow at the v0.10.2 tag's commit.
+    uses: 6529-Collections/6529-writer/.github/workflows/writing.yml@c4367d585cea663be630b97356a8654455a3b3ab # v0.10.2
+    with:
+      mode: all

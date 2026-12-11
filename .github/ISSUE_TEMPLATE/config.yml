@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/6529-Collections/6529chain-approvals/blob/main/SECURITY.md#report-a-vulnerability
+    about: Report security issues privately, never in a public issue. SECURITY.md says how.

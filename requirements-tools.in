@@ -1,0 +1,3 @@
+# Slither, for tools/check_slither.py. Its crytic-compile also builds the project for Medusa. The
+# other tools use the standard library only.
+slither-analyzer==0.11.6

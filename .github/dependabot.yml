@@ -1,0 +1,28 @@
+# Dependabot proposes updates to the pinned GitHub Actions, the Python tools and the two git
+# submodules, forge-std and Safe's safe-smart-account. Each update is a pull request reviewed like
+# any other. A submodule update that changes a remapping or a compiled file can move the code hash;
+# test/snapshots/ catches it.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: deps
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: deps
+    # Safe's contracts are pinned to the v1.4.1 release, which the Safe tests assert. Dependabot
+    # would propose the tip of Safe's default branch; move it by hand to a release tag instead.
+    ignore:
+      - dependency-name: lib/safe-smart-account

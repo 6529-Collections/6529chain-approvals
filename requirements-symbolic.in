@@ -1,0 +1,2 @@
+# Halmos, for the symbolic proofs in test/symbolic/ (docs/testing.md#symbolic-proofs).
+halmos==0.3.3

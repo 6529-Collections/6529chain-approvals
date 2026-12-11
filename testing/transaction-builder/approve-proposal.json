@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "chainId": "11155111",
+  "createdAt": 1795910400000,
+  "meta": {
+    "name": "6529 Approvals test: approveProposal",
+    "description": "One call to 6529 Approvals, kind 3, with example ids that approve no real action. Expected changeId 0xcfb0a609010fe2071bf982ebcf3f7563df829547e7818b9606c772edc0db2941.",
+    "txBuilderVersion": "1.18.0",
+    "createdFromSafeAddress": "",
+    "createdFromOwnerAddress": "",
+    "checksum": "0x5ef164cf7040e1338967d967698bf47cd987a6e5d73553c1d60f8d53951a366a"
+  },
+  "transactions": [
+    {
+      "to": "0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e",
+      "value": "0",
+      "data": null,
+      "contractMethod": {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "networkId",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "approvalDigest",
+            "type": "bytes32"
+          }
+        ],
+        "name": "approveProposal",
+        "payable": false
+      },
+      "contractInputsValues": {
+        "networkId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "approvalDigest": "0x5555555555555555555555555555555555555555555555555555555555555555"
+      }
+    }
+  ]
+}

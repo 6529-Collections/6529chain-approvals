@@ -1,0 +1,21 @@
+out/
+cache/
+broadcast/
+.env
+
+# Coverage and the other build profiles
+out-lite/
+cache-lite/
+out-halmos/
+cache-halmos/
+lcov.info
+__pycache__/
+
+# Fuzzer corpus and Slither's build export
+medusa-corpus/
+crytic-export/
+
+# Mutation campaign output
+mutation_campaign/
+mutation_campaign.log
+mutation-*.log

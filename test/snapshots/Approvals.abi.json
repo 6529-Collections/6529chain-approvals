@@ -1,0 +1,149 @@
+{
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "AlreadyApproved",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "DelegateCallRefused",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroArgument",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "wallet",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "networkId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "changeId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint56",
+          "name": "callerCodeFacts",
+          "type": "uint56"
+        }
+      ],
+      "name": "Approved",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "networkId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "approvalDigest",
+          "type": "bytes32"
+        }
+      ],
+      "name": "approveProposal",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "networkId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "txId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "signersHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "approveTransaction",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "networkId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "authorizationDigest",
+          "type": "bytes32"
+        }
+      ],
+      "name": "approveValidatorKeys",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "wallet",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "networkId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "changeId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "approved",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "blockNumber",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "selectors": {
+    "approveProposal(bytes32,bytes32)": "0xde5d6bbc",
+    "approveTransaction(bytes32,bytes32,bytes32)": "0x766198c1",
+    "approveValidatorKeys(bytes32,bytes32)": "0xcde40bc4",
+    "approved(address,bytes32,bytes32)": "0x8286808f"
+  }
+}

@@ -1,0 +1,27 @@
+name: Bug
+description: The contract, a test, a checker or a document does not do what STUDY.md or the design says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: A vulnerability goes to private reporting, not here. See SECURITY.md.
+  - type: input
+    id: where
+    attributes:
+      label: File or page
+      description: The file and line, or the section of a document.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it says
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happens
+      description: Steps or a failing test, and the commit you used.
+    validations:
+      required: true

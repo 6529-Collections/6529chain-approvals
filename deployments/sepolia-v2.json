@@ -1,0 +1,181 @@
+{
+  "$comment": "Deployment record of 6529 Approvals, version 2, on Sepolia, written by the operator on 2026-12-10. Chain facts can be checked against Sepolia; process facts are the operator's statement. docs/deployments.md describes the deployment.",
+  "chainId": 11155111,
+  "chain": "Sepolia",
+  "contract": {
+    "repository": "6529-Collections/6529chain-approvals",
+    "tag": null,
+    "tagCommit": "ae330e0ee989ed8d08949ff93db42fcdaa8c4852",
+    "compiler": "0.8.37+commit.f401782d",
+    "evmVersion": "cancun",
+    "optimizerRuns": 200,
+    "initCodeHash": "0x0215b564ccdaa5cb5c6be4f4b2e5035e5ce135d1b8e3f4f8ff13f02c9f2e6e0d",
+    "runtimeHashWithSelfZeroed": "0x15a670bb087cca9d925500201d9f269a1426c616a376e738269a1c040623daf6",
+    "runtimeBytes": 1051
+  },
+  "address": "0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e",
+  "codeHash": "0xe0bc0d94e4ca9c5759bde20769e2f010fdf3577258b778dd1d5c69d89657dcff",
+  "deployment": {
+    "factory": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "salt": "0x66761a969285b0fe364b1b24a5abae9786a167a47ef141167c8f774b183b98a0",
+    "saltName": "6529chain.approvals.v2",
+    "releaseRecord": "No release tag yet. The approved values are those of the build of commit ae330e0, the first commit of version 2, as test/snapshots/ and docs/deployments.md give them.",
+    "predictedAddress": "0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e",
+    "predictedCodeHash": "0xe0bc0d94e4ca9c5759bde20769e2f010fdf3577258b778dd1d5c69d89657dcff",
+    "sender": {
+      "address": "0x26A3f4505145b5E6164260cc868e50ddd9863697",
+      "kind": "key: a shared 6529 Sepolia test deployer, with no power over the contract, which has no owner"
+    },
+    "approvals": {
+      "APPROVALS_SALT": "0x66761a969285b0fe364b1b24a5abae9786a167a47ef141167c8f774b183b98a0",
+      "APPROVALS_CHAIN_ID": "11155111",
+      "APPROVALS_EXPECTED_ADDRESS": "0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e",
+      "APPROVALS_EXPECTED_INIT_CODE_HASH": "0x0215b564ccdaa5cb5c6be4f4b2e5035e5ce135d1b8e3f4f8ff13f02c9f2e6e0d"
+    },
+    "forge": {
+      "version": "1.7.1",
+      "command": "forge script script/Deploy.s.sol --rpc-url <Sepolia RPC> --broadcast --slow --skip-simulation --gas-estimate-multiplier 110 --sender 0x26A3f4505145b5E6164260cc868e50ddd9863697 <keystore flags added by the operator's signer>"
+    },
+    "transaction": "0x1e58ed2af8f184dc397b5955f8fc147b9546d54f2cc958602997070989b69fc7",
+    "block": 12310538,
+    "blockHash": "0xb1735eb227b75b40f3f81595bce51eeb86e3ef9b5de3236ebd6e8779ab6d797e",
+    "gasUsed": 1836947,
+    "checkedAfter": "check(bytes32) passed through a second public endpoint, of another provider, after the deployment and printed the code hash above. cast codehash at block 12310538 through that endpoint printed the same, and its hash of that block matched the receipt's. cast code through the endpoint the deployment used is 1,051 bytes with the same hash.",
+    "sourceVerification": {
+      "sourcify": "not verified",
+      "blockscout": "not verified",
+      "etherscan": "not verified"
+    },
+    "notes": "Before sending: src/, script/, lib/ and foundry.toml were those of commit ae330e0 with no local changes and the pinned submodules; forge test passed, with the snapshot, vector and deploy tests; the bytecode proof passed on this build's runtime; the dry run printed the predicted values; the CREATE2 deployer's code hash was the canonical one; the address had no code; the deployer's pending nonce equalled its latest (943). One transaction was sent. Its 1,836,947 gas is Sepolia's figure under the Glamsterdam rules. The documents, tools/check_addresses.py and the Transaction Builder files were brought to this build after the deployment. Source verification had not run when this record was written."
+  },
+  "testCalls": {
+    "$comment": "Four approvals the operator sent on 2026-12-10 to show the event and the stored word on a real network, read back from Sepolia. The network id is a test value; none of these approves anything on a 6529 network.",
+    "calls": [
+      {
+        "what": "A key wallet calls approveProposal directly",
+        "wallet": "0x26A3f4505145b5E6164260cc868e50ddd9863697",
+        "walletKind": "a key wallet, no code",
+        "function": "approveProposal(bytes32,bytes32)",
+        "kind": 3,
+        "networkId": "0x53929f81f84ac199d1155e0cff0ae25cc43ca45d7434abdabf675c583f1c02b5",
+        "inputs": {
+          "approvalDigest": "0x92ab0adb48a75695ee0caa8f96f6219995a758e76963a4f7492541dbd86635de"
+        },
+        "id": "0x92ab0adb48a75695ee0caa8f96f6219995a758e76963a4f7492541dbd86635de",
+        "changeId": "0xb1009e9d8c2f7e39e43f2da943f788554a9c3a937488170be06f099645fadfeb",
+        "transaction": "0xd3a2ee7f840f0cb7d1e2239e045860ff6004957f1bdbe40ac8a428132eeaf0ee",
+        "block": 12310548,
+        "blockHash": "0x0bcda40a99fd892c3b416a4cb9f7bbc6240cf2640c14054a5f18f22df570a7b2",
+        "transactionIndex": 72,
+        "logIndex": 186,
+        "topics": [
+          "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
+          "0x00000000000000000000000026a3f4505145b5e6164260cc868e50ddd9863697",
+          "0x53929f81f84ac199d1155e0cff0ae25cc43ca45d7434abdabf675c583f1c02b5",
+          "0xb1009e9d8c2f7e39e43f2da943f788554a9c3a937488170be06f099645fadfeb"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "callerCodeFacts": 0,
+        "mappingRoot": 1,
+        "slot": "0xfa851e2da77ff02131b25277d6f535900506466e07948df6f2129821fbb10429",
+        "word": "0x0000000000000000000000000000000000000000000000000000000000bbd814",
+        "approved": 0,
+        "gasUsed": 129892
+      },
+      {
+        "what": "The test Safe calls approveTransaction",
+        "wallet": "0x2Ac836ee061Fadf0d94F9A3C3C9f5A021229B80b",
+        "walletKind": "a 1-of-1 Safe v1.4.1 proxy",
+        "function": "approveTransaction(bytes32,bytes32,bytes32)",
+        "kind": 1,
+        "networkId": "0x53929f81f84ac199d1155e0cff0ae25cc43ca45d7434abdabf675c583f1c02b5",
+        "inputs": {
+          "txId": "0xc65aa08743e4415eb6ebe4a4636a28886acbfcfaa31e3b297249a6cd080dd50f",
+          "signersHash": "0x19ca272f0764f429727ec142a41802718cda7f4f9f974c5aac819d3c84a0126a"
+        },
+        "id": "0xab74f17a952ca3e413d56f19822c4d5fd1181fc964a6eb22aacfa07399c5065f",
+        "changeId": "0xbac0ef1616f8b55aac91a9a3e6fa14e887de3537db30477be308acea5006b186",
+        "transaction": "0x54aefaf5c3e89cc1320dca3accbadb350e184cbfb6e69f911a9fba8ce5c18945",
+        "block": 12310550,
+        "blockHash": "0xb946c82f5113f5b0fb03d6cf70483adaea888ffa3281b81594e6a613ba8f06a7",
+        "transactionIndex": 116,
+        "logIndex": 265,
+        "topics": [
+          "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
+          "0x0000000000000000000000002ac836ee061fadf0d94f9a3c3c9f5a021229b80b",
+          "0x53929f81f84ac199d1155e0cff0ae25cc43ca45d7434abdabf675c583f1c02b5",
+          "0xbac0ef1616f8b55aac91a9a3e6fa14e887de3537db30477be308acea5006b186"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000ab608060",
+        "callerCodeFacts": 2875228256,
+        "mappingRoot": 0,
+        "slot": "0x46a5cf65cae21f711f57cff440305fd200398ce5edaef350c45899dcf693e722",
+        "word": "0x0000000000000000000000000000000000000000ab6080600000000000bbd816",
+        "approved": 12310550,
+        "gasUsed": 165940
+      },
+      {
+        "what": "The test Safe calls approveValidatorKeys",
+        "wallet": "0x2Ac836ee061Fadf0d94F9A3C3C9f5A021229B80b",
+        "walletKind": "a 1-of-1 Safe v1.4.1 proxy",
+        "function": "approveValidatorKeys(bytes32,bytes32)",
+        "kind": 2,
+        "networkId": "0x53929f81f84ac199d1155e0cff0ae25cc43ca45d7434abdabf675c583f1c02b5",
+        "inputs": {
+          "authorizationDigest": "0x43f7546abc3b66e3882c96238e57ae975be62ff30e9681d1005961311d118635"
+        },
+        "id": "0x43f7546abc3b66e3882c96238e57ae975be62ff30e9681d1005961311d118635",
+        "changeId": "0x736692fa8d526016b72f00c2d76058e6bd162e18f27f4fdc36b040f6587dd670",
+        "transaction": "0xf2fcefef534e476ef619c0386ee0ce334f2f2105b4cd449385550e55952bebda",
+        "block": 12310551,
+        "blockHash": "0x2b3fbcf31faafb88ed20b337c099ddd7405ced53ba48b8bce7f5c5decd55fd18",
+        "transactionIndex": 133,
+        "logIndex": 331,
+        "topics": [
+          "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
+          "0x0000000000000000000000002ac836ee061fadf0d94f9a3c3c9f5a021229b80b",
+          "0x53929f81f84ac199d1155e0cff0ae25cc43ca45d7434abdabf675c583f1c02b5",
+          "0x736692fa8d526016b72f00c2d76058e6bd162e18f27f4fdc36b040f6587dd670"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000ab608060",
+        "callerCodeFacts": 2875228256,
+        "mappingRoot": 0,
+        "slot": "0xd5e40858461ab4e62afa6fbab0676911a85798fa82651a3c07e76d73ca845e83",
+        "word": "0x0000000000000000000000000000000000000000ab6080600000000000bbd817",
+        "approved": 12310551,
+        "gasUsed": 165222
+      },
+      {
+        "what": "The test Safe calls approveProposal",
+        "wallet": "0x2Ac836ee061Fadf0d94F9A3C3C9f5A021229B80b",
+        "walletKind": "a 1-of-1 Safe v1.4.1 proxy",
+        "function": "approveProposal(bytes32,bytes32)",
+        "kind": 3,
+        "networkId": "0x53929f81f84ac199d1155e0cff0ae25cc43ca45d7434abdabf675c583f1c02b5",
+        "inputs": {
+          "approvalDigest": "0xf2fd36ece11f19af42fedf9bd58fe5c9c24825bb9300dd87add28d67d360f994"
+        },
+        "id": "0xf2fd36ece11f19af42fedf9bd58fe5c9c24825bb9300dd87add28d67d360f994",
+        "changeId": "0x0ebf0944878459e13ce50ae019cd77a0a472c7a30d55e2b3c67ad9275a73a989",
+        "transaction": "0xa3e46b5d1f3d774b16ff076f12cb67250b4290b9faab5c8d7250ab59e9148538",
+        "block": 12310552,
+        "blockHash": "0x96831be52debc77c9bc47c6e06ab37b672ba8e98c1a00fad95797997495b6503",
+        "transactionIndex": 92,
+        "logIndex": 149,
+        "topics": [
+          "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
+          "0x0000000000000000000000002ac836ee061fadf0d94f9a3c3c9f5a021229b80b",
+          "0x53929f81f84ac199d1155e0cff0ae25cc43ca45d7434abdabf675c583f1c02b5",
+          "0x0ebf0944878459e13ce50ae019cd77a0a472c7a30d55e2b3c67ad9275a73a989"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000ab608060",
+        "callerCodeFacts": 2875228256,
+        "mappingRoot": 0,
+        "slot": "0x6001d117209c56063836df68c2c9ac56455f91428d0771c8da2f57733aed56cc",
+        "word": "0x0000000000000000000000000000000000000000ab6080600000000000bbd818",
+        "approved": 12310552,
+        "gasUsed": 165244
+      }
+    ]
+  }
+}
