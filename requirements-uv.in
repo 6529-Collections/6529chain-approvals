@@ -1,2 +1,2 @@
 # uv, for tools/check_locks.py in CI: it compiles each requirements-*.in again and compares.
-uv==0.13.13
+uv==0.13.15
