@@ -18,7 +18,8 @@ the 6529 chain's specification, which is not published yet.
 
 The rules on `main` require a pull request, every CI check (`ci.yml`), the Writing check and DCO,
 and linear history, and refuse force-pushes and deletion. One maintainer can merge a pull
-request, including their own, once the required checks pass.
+request, including their own, once the required checks pass. The issue requirement for
+changes to the contract still applies. See [Merging into main](AGENTS.md#merging-into-main).
 
 - One focused change, branched from `main`.
 - The description says what changed and why, which checks you ran, and any security impact.
