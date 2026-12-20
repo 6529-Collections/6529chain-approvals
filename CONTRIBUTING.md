@@ -17,8 +17,8 @@ the 6529 chain's specification, which is not published yet.
 ## A pull request
 
 The rules on `main` require a pull request, every CI check (`ci.yml`), the Writing check and DCO,
-and linear history, and refuse force-pushes and deletion. Repository admins can bypass them only
-through a pull request.
+and linear history, and refuse force-pushes and deletion. One maintainer can merge a pull
+request, including their own, once the required checks pass.
 
 - One focused change, branched from `main`.
 - The description says what changed and why, which checks you ran, and any security impact.
