@@ -5224,7 +5224,7 @@ class LiveCheckTest(unittest.TestCase):
     def test_a_test_call_whose_receipt_does_not_hold_one_log_of_the_contract_is_named(self) -> None:
         inner = self.fake("0x6080")
         log = {"address": self.RECORD["address"], "topics": self.CALL["topics"], "data": self.CALL["data"]}
-        for receipt, count in ((None, 0), ({"logs": []}, 0), ({"logs": [log, log]}, 2)):
+        for receipt, count in (({"logs": []}, 0), ({"logs": [log, log]}, 2)):
             with self.subTest(receipt=receipt):
 
                 def call(method: str, params: list, receipt=receipt):
@@ -5233,6 +5233,32 @@ class LiveCheckTest(unittest.TestCase):
                 found = live_check.run(self.RECORD, call, self.fake("0x", chain=1))[2]
                 message = f"its receipt shows {count} logs from the contract, not one"
                 self.assertEqual(found, [f"Sepolia: test call {self.CALL['transaction']}: {message}"])
+
+    def test_a_test_call_whose_receipt_is_null_reports_receipt_unavailable(self) -> None:
+        from unittest import mock
+
+        inner = self.fake("0x6080")
+        null_reply = b'{"jsonrpc": "2.0", "id": 1, "result": null}'
+
+        def answer(request, timeout):
+            return io.BytesIO(null_reply)
+
+        rpc = live_check.endpoint("http://example.invalid")
+
+        def call(method: str, params: list):
+            if method == "eth_getTransactionReceipt":
+                return rpc(method, params)
+            return inner(method, params)
+
+        seen: list = []
+        with mock.patch.object(live_check.urllib.request, "urlopen", answer):
+            sepolia, mainnet, found = live_check.run(self.RECORD, call, self.fake("0x", chain=1, seen=seen))
+        self.assertEqual(
+            found,
+            [f"Sepolia: test call {self.CALL['transaction']}: transaction receipt unavailable from the Sepolia RPC"],
+        )
+        self.assertIsNone(sepolia["testCalls"][0]["logs"])
+        self.assertEqual((mainnet, seen), ({}, []))
 
     def test_approved_that_returns_no_word_is_named(self) -> None:
         inner = self.fake("0x6080")
