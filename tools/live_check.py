@@ -200,16 +200,22 @@ def recorded_calls(record: dict) -> list[dict]:
 
 def read_recorded_call(call: Call, address: str, tag: str, entry: dict) -> dict:
     """What the network holds for one recorded test call: the contract's logs in the transaction's
-    receipt, the word at the recorded slot, and what approved() returns. One request for each."""
-    receipt = call("eth_getTransactionReceipt", [entry["transaction"]]) or {"logs": []}
+    receipt (or None if the RPC returns no receipt), the word at the recorded slot, and what
+    approved() returns. One request for each."""
+    receipt = call("eth_getTransactionReceipt", [entry["transaction"]])
     query = selector(APPROVED) + pad(entry["wallet"]) + entry["networkId"][2:] + entry["changeId"][2:]
-    return {
-        "transaction": entry["transaction"],
-        "logs": [
+    logs = (
+        None
+        if receipt is None
+        else [
             {"topics": log["topics"], "data": log["data"]}
             for log in receipt["logs"]
             if int(log["address"], 16) == int(address, 16)
-        ],
+        ]
+    )
+    return {
+        "transaction": entry["transaction"],
+        "logs": logs,
         "word": call("eth_getStorageAt", [address, entry["slot"], tag]),
         "approved": one_word(call("eth_call", [{"to": address, "data": query}, tag])),
     }
@@ -261,7 +267,9 @@ def recorded_call_problems(name: str, recorded: list[dict], read: list[dict]) ->
     for entry, seen in zip(recorded, read):
         where = f"{name}: test call {entry['transaction']}"
         logs = seen["logs"]
-        if len(logs) != 1:
+        if logs is None:
+            found.append(f"{where}: transaction receipt unavailable from the {name} RPC")
+        elif len(logs) != 1:
             found.append(f"{where}: its receipt shows {len(logs)} logs from the contract, not one")
         else:
             if [topic.lower() for topic in logs[0]["topics"]] != [topic.lower() for topic in entry["topics"]]:
