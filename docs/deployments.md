@@ -48,7 +48,7 @@ verification on Sourcify, Blockscout and Etherscan.
 | Block | 12,310,538, 10 December 2026 at 18:14 UTC |
 | Gas used | 1,836,947, under Sepolia's Glamsterdam rules |
 | Deployer | `0x26A3f4505145b5E6164260cc868e50ddd9863697`, a shared 6529 test key with no power over the contract, which has no owner |
-| Source verification | Not yet |
+| Source verification | On 24 December 2026, [Sourcify](https://sourcify.dev/server/v2/contract/11155111/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e) matched the creation and runtime code exactly. [Blockscout](https://eth-sepolia.blockscout.com/address/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e?tab=contract) reports full verification. Etherscan remains unverified. |
 
 The record is [`deployments/sepolia-v2.json`](../deployments/sepolia-v2.json). The chain shows the
 deployment's inputs and result: the CREATE2 deployer received the salt and the init code, and the
