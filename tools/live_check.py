@@ -22,7 +22,7 @@ Measures, with eth_estimateGas at one block on each network, sending nothing:
   signature Safe takes from the sender. The same transaction, made as an eth_call under the same
   state override, must return true, or its estimate is not reported.
 
-Usage: python tools/live_check.py [--sepolia-rpc URL] [--mainnet-rpc URL] [--json FILE]
+Usage: python tools/live_check.py [--sepolia-rpc URL] [--sepolia-receipts-rpc URL] [--mainnet-rpc URL] [--json FILE]
 
 Prints a Markdown table, with the number and hash of the block each network was read at, and
 appends it to $GITHUB_STEP_SUMMARY when that is set. Exits 1 when a check fails and 2 when an
@@ -47,6 +47,7 @@ from snapshots import keccak256  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RECORD = ROOT / "deployments" / "sepolia-v2.json"
 SEPOLIA_RPC = "https://ethereum-sepolia-rpc.publicnode.com"
+SEPOLIA_RECEIPTS_RPC = "https://sepolia.drpc.org"
 MAINNET_RPC = "https://ethereum-rpc.publicnode.com"
 CHAIN_IDS = {"Sepolia": 11155111, "mainnet": 1}
 FACTORY_CODE_HASH = "0x2fa86add0aed31f33a762c9d88e807c475bd51d0f52bd0955754b2608f7e4989"
@@ -196,6 +197,36 @@ def block_hash(call: Call, tag: str) -> str:
 def recorded_calls(record: dict) -> list[dict]:
     """The test calls the record lists, or none."""
     return record.get("testCalls", {}).get("calls", [])
+
+
+def with_receipt_fallback(primary: Call, fallback: Call, record: dict) -> Call:
+    """Some Sepolia servers return null for older transactions. Only a missing receipt warrants
+    a second lookup. A receipt without an approval log must still fail the check."""
+    expected = {entry["transaction"]: entry for entry in recorded_calls(record)}
+    checked_chain = False
+
+    def call(method: str, params: list) -> Any:
+        nonlocal checked_chain
+        result = primary(method, params)
+        if method != "eth_getTransactionReceipt" or result is not None:
+            return result
+        if not checked_chain:
+            if int(fallback("eth_chainId", []), 16) != CHAIN_IDS["Sepolia"]:
+                raise EndpointError("the receipt fallback is not on Sepolia")
+            checked_chain = True
+        receipt = fallback(method, params)
+        if receipt is None:
+            return None
+        tx = params[0]
+        if (
+            receipt.get("transactionHash") != tx
+            or receipt.get("blockHash") != expected[tx]["blockHash"]
+            or receipt.get("status") != "0x1"
+        ):
+            raise EndpointError(f"the fallback receipt for {tx} does not confirm success in the recorded block")
+        return receipt
+
+    return call
 
 
 def read_recorded_call(call: Call, address: str, tag: str, entry: dict) -> dict:
@@ -359,12 +390,20 @@ def run(record: dict, sepolia_call: Call, mainnet_call: Call) -> tuple[dict, dic
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--sepolia-rpc", default=os.environ.get("SEPOLIA_RPC_URL", SEPOLIA_RPC))
+    parser.add_argument("--sepolia-receipts-rpc", default=os.environ.get("SEPOLIA_RECEIPTS_RPC_URL"),
+                        help="second endpoint for null Sepolia receipts (dRPC with the default primary, empty disables)")
     parser.add_argument("--mainnet-rpc", default=os.environ.get("MAINNET_RPC_URL", MAINNET_RPC))
     parser.add_argument("--json", type=pathlib.Path, help="also write the readings as JSON")
     args = parser.parse_args(argv)
     record = json.loads(RECORD.read_text(encoding="utf-8"))
     try:
-        sepolia, mainnet, found = run(record, endpoint(args.sepolia_rpc), endpoint(args.mainnet_rpc))
+        primary = endpoint(args.sepolia_rpc)
+        receipts = args.sepolia_receipts_rpc
+        if receipts is None and args.sepolia_rpc == SEPOLIA_RPC:
+            receipts = SEPOLIA_RECEIPTS_RPC
+        if receipts:
+            primary = with_receipt_fallback(primary, endpoint(receipts), record)
+        sepolia, mainnet, found = run(record, primary, endpoint(args.mainnet_rpc))
     except EndpointError as error:
         print(f"live_check: an endpoint could not be read: {error}", file=sys.stderr)
         return 2
