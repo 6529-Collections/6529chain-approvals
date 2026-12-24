@@ -53,8 +53,10 @@ A new version is a separate deployment, as v1 and v2 are on Sepolia. A new kind 
 new contract: the 6529 chain's rules decide what an approved transaction, or a delegate, does.
 
 Each record carries what the caller was at the time of the call: the length of its code and its
-first three bytes. With them the chain can tell a Safe from a key wallet, a contract still being
-built, or an EIP-7702 account. The 6529 chain decides which calls count.
+first three bytes. With them the chain can tell a contract from a key wallet, a contract still being
+built, or an EIP-7702 account. The facts do not show that the contract is a Safe
+([SECURITY.md](SECURITY.md#what-the-callers-code-facts-show)). The 6529 chain decides which calls
+count.
 
 On 10 December 2026 a mainnet node estimated a 1-of-1 Safe's approval at about 76,000 gas. In
 local Forge tests under the Cancun rules, a 2-of-3 Safe pays about 87,000, and about 17,000 more
