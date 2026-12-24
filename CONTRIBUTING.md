@@ -4,6 +4,32 @@ This repository holds one contract, its tests, its deployment script and the Pyt
 `tools/`. The 6529 chain's side of approvals lives in the validator repository, and the design in
 the 6529 chain's specification, which is not published yet.
 
+## Contributing inference
+
+Start with [`test/Approvals.t.sol`](test/Approvals.t.sol).
+
+### Trace an approval through the local tests
+
+Choose one test and describe the approving account, the value it approves and the
+expected result. Have a second reader derive the same facts from the design notes.
+Compare both accounts with the test output.
+
+Use the existing local fixtures. Cite the relevant rule and show the smallest example
+that explains any difference. Keep test improvements separate from contract changes. Do
+not sign or submit a transaction. Follow the issue requirement below before proposing
+any edit under `src/`.
+
+You can give an AI agent this starting prompt.
+
+> Check whether a reader can tell which approval a local example records. Identify the
+> relevant source and one counterexample to try. Give me a plan, the expected result and
+> what remains unverified. Use only public material. Do not post, push or take any live
+> action.
+
+Check each suggestion yourself. Share one reproducible example with the revision you
+checked and what you ruled out. Combine duplicate findings before submitting a report.
+Use [SECURITY.md](SECURITY.md) for sensitive reports.
+
 ## Before you start
 
 1. Read [STUDY.md](STUDY.md) and [DESIGN-NOTES.md](DESIGN-NOTES.md).
