@@ -175,6 +175,420 @@
         "word": "0x0000000000000000000000000000000000000000ab6080600000000000bbd818",
         "approved": 12310552,
         "gasUsed": 165244
+      },
+      {
+        "what": "The test Safe calls approveTransaction",
+        "wallet": "0xdeb567B2B90961A3B27556D49f55373bfE1281d4",
+        "walletKind": "a 1-of-3 Safe v1.4.1 proxy",
+        "function": "approveTransaction(bytes32,bytes32,bytes32)",
+        "kind": 1,
+        "networkId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "inputs": {
+          "txId": "0x2222222222222222222222222222222222222222222222222222222222222222",
+          "signersHash": "0x3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "id": "0xf3357627f4934d47fe409005b05c900777a6d97ec3788304e2d9c7b4d322cd4d",
+        "changeId": "0x6637a926926497155190aee3c07b3e9aed56befbab4d8bebca249c8a7836aaf8",
+        "transaction": "0xe2f471db2af3b14a48913fbc811aa9fe2c8d6c8b88fab02439d394acf63f93b2",
+        "block": 12405820,
+        "blockHash": "0xf23c6622624f16fa8bd43f10f336794e0f7de88735eae50d865daf1bd0987575",
+        "transactionIndex": 157,
+        "gasUsed": 267666,
+        "safeTxHash": "0xd5a376e3133e616cd2e10d4d833dfcf8c9669c9341ea566092a753ab1827c5cd",
+        "signers": [
+          "0xd4957eFe0D658A945D33e2D285D7ef103C3669de"
+        ],
+        "logIndex": 422,
+        "topics": [
+          "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
+          "0x000000000000000000000000deb567b2b90961a3b27556d49f55373bfe1281d4",
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "0x6637a926926497155190aee3c07b3e9aed56befbab4d8bebca249c8a7836aaf8"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000ab608060",
+        "callerCodeFacts": 2875228256,
+        "mappingRoot": 0,
+        "slot": "0x7671c63b73b88574f7512d632073c1dc41b88f0491bfd97fc4c5b25b4f3d52ed",
+        "word": "0x0000000000000000000000000000000000000000ab6080600000000000bd4c3c",
+        "approved": 12405820
+      },
+      {
+        "what": "The test Safe calls approveValidatorKeys",
+        "wallet": "0xdeb567B2B90961A3B27556D49f55373bfE1281d4",
+        "walletKind": "a 1-of-3 Safe v1.4.1 proxy",
+        "function": "approveValidatorKeys(bytes32,bytes32)",
+        "kind": 2,
+        "networkId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "inputs": {
+          "authorizationDigest": "0x4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "id": "0x4444444444444444444444444444444444444444444444444444444444444444",
+        "changeId": "0xcc16b8bcdfa277d5bbee200edd73cae56eb7238ff7bc6b0a47a11e100a9e3adb",
+        "transaction": "0x1a5fc1ce798834538187a3d5d4a5563194afc3fb5dcfa548ccf7936eb723a731",
+        "block": 12405821,
+        "blockHash": "0x8c7359105314161ce8a3c45d2bce1d197f4f1d0647fd34f6914128966e5d7cf4",
+        "transactionIndex": 133,
+        "gasUsed": 169016,
+        "safeTxHash": "0xc242bd2b863365d2e0e2b8862008bb6266a7cb7701de4b17d6463df769d82ede",
+        "signers": [
+          "0xe98BA252eA2f4cF9a4F16De84930b9E7Ec205553"
+        ],
+        "logIndex": 381,
+        "topics": [
+          "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
+          "0x000000000000000000000000deb567b2b90961a3b27556d49f55373bfe1281d4",
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "0xcc16b8bcdfa277d5bbee200edd73cae56eb7238ff7bc6b0a47a11e100a9e3adb"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000ab608060",
+        "callerCodeFacts": 2875228256,
+        "mappingRoot": 0,
+        "slot": "0x4336eebdf866ffa93ad597fb133e706eed5def28accd800050593e3a7a390dfe",
+        "word": "0x0000000000000000000000000000000000000000ab6080600000000000bd4c3d",
+        "approved": 12405821
+      },
+      {
+        "what": "The test Safe calls approveProposal",
+        "wallet": "0xdeb567B2B90961A3B27556D49f55373bfE1281d4",
+        "walletKind": "a 1-of-3 Safe v1.4.1 proxy",
+        "function": "approveProposal(bytes32,bytes32)",
+        "kind": 3,
+        "networkId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "inputs": {
+          "approvalDigest": "0x5555555555555555555555555555555555555555555555555555555555555555"
+        },
+        "id": "0x5555555555555555555555555555555555555555555555555555555555555555",
+        "changeId": "0xcfb0a609010fe2071bf982ebcf3f7563df829547e7818b9606c772edc0db2941",
+        "transaction": "0x2eb2caa1fe92e99a788112adfda721c9d464609897876d19eed4bdce73e602dd",
+        "block": 12405822,
+        "blockHash": "0x618ae44847eb964686bfb042bef1c8b6b4e14778a0e6528881c5479656aa588d",
+        "transactionIndex": 132,
+        "gasUsed": 169062,
+        "safeTxHash": "0x400e859ec8a8f24737b3b72df69a252991c3738d593ba4c27e1010afb52b90eb",
+        "signers": [
+          "0x56ec02E81f5Cd36E49cA5382A5f55a00A4906F94"
+        ],
+        "logIndex": 358,
+        "topics": [
+          "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
+          "0x000000000000000000000000deb567b2b90961a3b27556d49f55373bfe1281d4",
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "0xcfb0a609010fe2071bf982ebcf3f7563df829547e7818b9606c772edc0db2941"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000ab608060",
+        "callerCodeFacts": 2875228256,
+        "mappingRoot": 0,
+        "slot": "0xc297057b81ceb7eb525d2e365bf5dc1844c2f3bc3a51dfc4da0bda8647135472",
+        "word": "0x0000000000000000000000000000000000000000ab6080600000000000bd4c3e",
+        "approved": 12405822
+      },
+      {
+        "what": "The test Safe calls approveTransaction",
+        "wallet": "0xBB11e6aCb5B58BdfBB946963971a9912e0719056",
+        "walletKind": "a 2-of-3 Safe v1.4.1 proxy",
+        "function": "approveTransaction(bytes32,bytes32,bytes32)",
+        "kind": 1,
+        "networkId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "inputs": {
+          "txId": "0x2222222222222222222222222222222222222222222222222222222222222222",
+          "signersHash": "0x3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "id": "0xf3357627f4934d47fe409005b05c900777a6d97ec3788304e2d9c7b4d322cd4d",
+        "changeId": "0x6637a926926497155190aee3c07b3e9aed56befbab4d8bebca249c8a7836aaf8",
+        "transaction": "0xc07dcd777722057dab4a05995341a45f774417afa937e328806f23e141aa2679",
+        "block": 12405858,
+        "blockHash": "0x77a88145dd41abd89d8adc201731b506e8c9f28dacd7cc3b14350121aa8c7d6c",
+        "transactionIndex": 125,
+        "gasUsed": 274732,
+        "safeTxHash": "0xd9165e854705819ccb4b0c17dfbd05cb7b15ea5b1fc190dba687c5c46be285fa",
+        "signers": [
+          "0xd4957eFe0D658A945D33e2D285D7ef103C3669de",
+          "0xe98BA252eA2f4cF9a4F16De84930b9E7Ec205553"
+        ],
+        "logIndex": 298,
+        "topics": [
+          "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
+          "0x000000000000000000000000bb11e6acb5b58bdfbb946963971a9912e0719056",
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "0x6637a926926497155190aee3c07b3e9aed56befbab4d8bebca249c8a7836aaf8"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000ab608060",
+        "callerCodeFacts": 2875228256,
+        "mappingRoot": 0,
+        "slot": "0xedee3e0c2e6de5c1fa4f99a25282a1e695d4224301c1e4c9673f753d2980ce45",
+        "word": "0x0000000000000000000000000000000000000000ab6080600000000000bd4c62",
+        "approved": 12405858
+      },
+      {
+        "what": "The test Safe calls approveValidatorKeys",
+        "wallet": "0xBB11e6aCb5B58BdfBB946963971a9912e0719056",
+        "walletKind": "a 2-of-3 Safe v1.4.1 proxy",
+        "function": "approveValidatorKeys(bytes32,bytes32)",
+        "kind": 2,
+        "networkId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "inputs": {
+          "authorizationDigest": "0x4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "id": "0x4444444444444444444444444444444444444444444444444444444444444444",
+        "changeId": "0xcc16b8bcdfa277d5bbee200edd73cae56eb7238ff7bc6b0a47a11e100a9e3adb",
+        "transaction": "0x288d6602d25851a547a9f63abc59a9af32f7ecc84a88ff1eaba6b1e3ba3fa97f",
+        "block": 12405860,
+        "blockHash": "0x302a311649fef9d75d3f92d3717fd16b70344e19bc2740bc7aeda2cc71d46f4c",
+        "transactionIndex": 102,
+        "gasUsed": 176106,
+        "safeTxHash": "0x0d0ec0c862f02bcd634b651f4d2eda28fe77feed4b255fde16ddeca72dcd7748",
+        "signers": [
+          "0x56ec02E81f5Cd36E49cA5382A5f55a00A4906F94",
+          "0xe98BA252eA2f4cF9a4F16De84930b9E7Ec205553"
+        ],
+        "logIndex": 309,
+        "topics": [
+          "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
+          "0x000000000000000000000000bb11e6acb5b58bdfbb946963971a9912e0719056",
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "0xcc16b8bcdfa277d5bbee200edd73cae56eb7238ff7bc6b0a47a11e100a9e3adb"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000ab608060",
+        "callerCodeFacts": 2875228256,
+        "mappingRoot": 0,
+        "slot": "0x95cfe9d273c9fa72d783ac6aeece5e92fe55cc15a0c200fce34f1a31a4ac19eb",
+        "word": "0x0000000000000000000000000000000000000000ab6080600000000000bd4c64",
+        "approved": 12405860
+      },
+      {
+        "what": "The test Safe calls approveProposal",
+        "wallet": "0xBB11e6aCb5B58BdfBB946963971a9912e0719056",
+        "walletKind": "a 2-of-3 Safe v1.4.1 proxy",
+        "function": "approveProposal(bytes32,bytes32)",
+        "kind": 3,
+        "networkId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "inputs": {
+          "approvalDigest": "0x5555555555555555555555555555555555555555555555555555555555555555"
+        },
+        "id": "0x5555555555555555555555555555555555555555555555555555555555555555",
+        "changeId": "0xcfb0a609010fe2071bf982ebcf3f7563df829547e7818b9606c772edc0db2941",
+        "transaction": "0x3b516f41ef91a52aeb03f9ff78bb0a4273b58c49ff92fafe8c12e2cd0ba5618a",
+        "block": 12405861,
+        "blockHash": "0x7b50617ab478b0f1d14c64e70471dd77529b93ecc654c604243c2cf036cc92ea",
+        "transactionIndex": 105,
+        "gasUsed": 176128,
+        "safeTxHash": "0x9ddaaad56df8a84a66c5632ab8aa53c422b8a34b566c6900a4b2c91c70899e2e",
+        "signers": [
+          "0x56ec02E81f5Cd36E49cA5382A5f55a00A4906F94",
+          "0xd4957eFe0D658A945D33e2D285D7ef103C3669de"
+        ],
+        "logIndex": 298,
+        "topics": [
+          "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
+          "0x000000000000000000000000bb11e6acb5b58bdfbb946963971a9912e0719056",
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "0xcfb0a609010fe2071bf982ebcf3f7563df829547e7818b9606c772edc0db2941"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000ab608060",
+        "callerCodeFacts": 2875228256,
+        "mappingRoot": 0,
+        "slot": "0xbdf439b9418f86441dbd433fa499e38761b99611b47f3da4067a037637b7e33b",
+        "word": "0x0000000000000000000000000000000000000000ab6080600000000000bd4c65",
+        "approved": 12405861
+      },
+      {
+        "what": "The test Safe calls approveTransaction",
+        "wallet": "0x5DB60df5621E633590368111c0385112D27652ab",
+        "walletKind": "a 3-of-5 Safe v1.4.1 proxy",
+        "function": "approveTransaction(bytes32,bytes32,bytes32)",
+        "kind": 1,
+        "networkId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "inputs": {
+          "txId": "0x2222222222222222222222222222222222222222222222222222222222222222",
+          "signersHash": "0x3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "id": "0xf3357627f4934d47fe409005b05c900777a6d97ec3788304e2d9c7b4d322cd4d",
+        "changeId": "0x6637a926926497155190aee3c07b3e9aed56befbab4d8bebca249c8a7836aaf8",
+        "transaction": "0xd5552452d5af5936def8385f75e6d2ff0c37013c6b738116141fb05837a19392",
+        "block": 12405863,
+        "blockHash": "0x75fd31595b56b5b80da7b8cff378e16d226d7c1e5f4e509556c7848c75d8a218",
+        "transactionIndex": 70,
+        "gasUsed": 281788,
+        "safeTxHash": "0x878f7eba3450bcc548e2678ad09c8c85e01ae03b26092a547581f48122da881f",
+        "signers": [
+          "0x56ec02E81f5Cd36E49cA5382A5f55a00A4906F94",
+          "0xd4957eFe0D658A945D33e2D285D7ef103C3669de",
+          "0xe98BA252eA2f4cF9a4F16De84930b9E7Ec205553"
+        ],
+        "logIndex": 283,
+        "topics": [
+          "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
+          "0x0000000000000000000000005db60df5621e633590368111c0385112d27652ab",
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "0x6637a926926497155190aee3c07b3e9aed56befbab4d8bebca249c8a7836aaf8"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000ab608060",
+        "callerCodeFacts": 2875228256,
+        "mappingRoot": 0,
+        "slot": "0xeba64b8f94457fcd6e5810c5176be4b277c5a103b027108a6b0b42767f976a96",
+        "word": "0x0000000000000000000000000000000000000000ab6080600000000000bd4c67",
+        "approved": 12405863
+      },
+      {
+        "what": "The test Safe calls approveValidatorKeys",
+        "wallet": "0x5DB60df5621E633590368111c0385112D27652ab",
+        "walletKind": "a 3-of-5 Safe v1.4.1 proxy",
+        "function": "approveValidatorKeys(bytes32,bytes32)",
+        "kind": 2,
+        "networkId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "inputs": {
+          "authorizationDigest": "0x4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "id": "0x4444444444444444444444444444444444444444444444444444444444444444",
+        "changeId": "0xcc16b8bcdfa277d5bbee200edd73cae56eb7238ff7bc6b0a47a11e100a9e3adb",
+        "transaction": "0x0dc540e2eeefd047074ddb749eaeb0660a8af006fa448d924572a31b702cfdfc",
+        "block": 12405864,
+        "blockHash": "0x4f030378dfea312f863ebee5f81b4c1d9c13b6bde4928ad57ac06cb751938c04",
+        "transactionIndex": 103,
+        "gasUsed": 183174,
+        "safeTxHash": "0x086b9e65954b1120f3de6e56c79dc49734ca46440d6b7c33ecfedd8149107dd6",
+        "signers": [
+          "0x56ec02E81f5Cd36E49cA5382A5f55a00A4906F94",
+          "0xd4957eFe0D658A945D33e2D285D7ef103C3669de",
+          "0xe98BA252eA2f4cF9a4F16De84930b9E7Ec205553"
+        ],
+        "logIndex": 412,
+        "topics": [
+          "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
+          "0x0000000000000000000000005db60df5621e633590368111c0385112d27652ab",
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "0xcc16b8bcdfa277d5bbee200edd73cae56eb7238ff7bc6b0a47a11e100a9e3adb"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000ab608060",
+        "callerCodeFacts": 2875228256,
+        "mappingRoot": 0,
+        "slot": "0xc55a087db45c40911008888cdd283eb1dedb9169452c66e4578e105c9e9940ba",
+        "word": "0x0000000000000000000000000000000000000000ab6080600000000000bd4c68",
+        "approved": 12405864
+      },
+      {
+        "what": "The test Safe calls approveProposal",
+        "wallet": "0x5DB60df5621E633590368111c0385112D27652ab",
+        "walletKind": "a 3-of-5 Safe v1.4.1 proxy",
+        "function": "approveProposal(bytes32,bytes32)",
+        "kind": 3,
+        "networkId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "inputs": {
+          "approvalDigest": "0x5555555555555555555555555555555555555555555555555555555555555555"
+        },
+        "id": "0x5555555555555555555555555555555555555555555555555555555555555555",
+        "changeId": "0xcfb0a609010fe2071bf982ebcf3f7563df829547e7818b9606c772edc0db2941",
+        "transaction": "0x3fc8b9a33474da93961d827a24f7ac7619775ee8e0fb6f00714181d7a4daa6bb",
+        "block": 12405865,
+        "blockHash": "0x963aec0bca4a4e53eae12afaee60aefd904be246d8e8256664140615ea43f985",
+        "transactionIndex": 72,
+        "gasUsed": 183184,
+        "safeTxHash": "0xf4217d115aee45ddd0505d54fb4d31147f4f1509862d19e532d592ff401ab243",
+        "signers": [
+          "0x56ec02E81f5Cd36E49cA5382A5f55a00A4906F94",
+          "0xd4957eFe0D658A945D33e2D285D7ef103C3669de",
+          "0xe98BA252eA2f4cF9a4F16De84930b9E7Ec205553"
+        ],
+        "logIndex": 245,
+        "topics": [
+          "0x7ac92b0f559ea0dbfd17748c95df7aeec26ad0772a534a01ed73fb3266d76768",
+          "0x0000000000000000000000005db60df5621e633590368111c0385112d27652ab",
+          "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "0xcfb0a609010fe2071bf982ebcf3f7563df829547e7818b9606c772edc0db2941"
+        ],
+        "data": "0x00000000000000000000000000000000000000000000000000000000ab608060",
+        "callerCodeFacts": 2875228256,
+        "mappingRoot": 0,
+        "slot": "0xac838c16acb4d727f14d143c2f7d9298bf350d1a5dca3b98e7e9e210f0c4acec",
+        "word": "0x0000000000000000000000000000000000000000ab6080600000000000bd4c69",
+        "approved": 12405865
+      }
+    ]
+  },
+  "safeTests": {
+    "date": "2026-12-24",
+    "$comment": "The first four entries in testCalls.calls are the original tests of 10 December. The next nine used the example inputs in testing/transaction-builder/ on three Safe v1.4.1 proxies. They approve no action on a 6529 network.",
+    "simulations": {
+      "functions": [
+        "approveTransaction",
+        "approveValidatorKeys",
+        "approveProposal"
+      ],
+      "signaturesBelowThreshold": 1,
+      "revertReason": "GS020",
+      "scope": "Each Safe simulated each call with one fewer signature than its threshold. Only the 2-of-3 and 3-of-5 Safes also sent an approveTransaction call below threshold."
+    },
+    "safes": [
+      {
+        "wallet": "0xdeb567B2B90961A3B27556D49f55373bfE1281d4",
+        "threshold": 1,
+        "owners": [
+          "0xd4957eFe0D658A945D33e2D285D7ef103C3669de",
+          "0xe98BA252eA2f4cF9a4F16De84930b9E7Ec205553",
+          "0x56ec02E81f5Cd36E49cA5382A5f55a00A4906F94"
+        ],
+        "creationTransaction": "0x003f792ed2edfeae01604d897dfcdbcc6a0a32c2435221f4ca57f284c72a5419",
+        "creationBlock": 12405817,
+        "finalNonce": 3
+      },
+      {
+        "wallet": "0xBB11e6aCb5B58BdfBB946963971a9912e0719056",
+        "threshold": 2,
+        "owners": [
+          "0xd4957eFe0D658A945D33e2D285D7ef103C3669de",
+          "0xe98BA252eA2f4cF9a4F16De84930b9E7Ec205553",
+          "0x56ec02E81f5Cd36E49cA5382A5f55a00A4906F94"
+        ],
+        "creationTransaction": "0x8cf4395c140de369900169b3ed986699aa4652ab03038ea1f6cf2335ef776aa7",
+        "creationBlock": 12405852,
+        "finalNonce": 3,
+        "rejectedTransaction": {
+          "transaction": "0xd482e3aac3f905acf8be855e6ec6aee6c2dd93a0e047a03c3509cb5324056b4f",
+          "block": 12405856,
+          "blockHash": "0x4ac8b912df466f7ebbd38f49e3f56a80a8b775ebfe78a9773a31187ca0d13a59",
+          "transactionIndex": 77,
+          "gasUsed": 54168,
+          "safeTxHash": "0xd9165e854705819ccb4b0c17dfbd05cb7b15ea5b1fc190dba687c5c46be285fa",
+          "signers": [
+            "0xd4957eFe0D658A945D33e2D285D7ef103C3669de"
+          ],
+          "status": "reverted",
+          "logs": 0,
+          "safeNonceBefore": 0,
+          "safeNonceAfter": 0,
+          "approvedAfter": 0
+        }
+      },
+      {
+        "wallet": "0x5DB60df5621E633590368111c0385112D27652ab",
+        "threshold": 3,
+        "owners": [
+          "0xd4957eFe0D658A945D33e2D285D7ef103C3669de",
+          "0xe98BA252eA2f4cF9a4F16De84930b9E7Ec205553",
+          "0x56ec02E81f5Cd36E49cA5382A5f55a00A4906F94",
+          "0x3FCfc7e82dBDE830755EfaA75BA3077AA867e1C6",
+          "0x5000873de0f16850172336B46D70707342091482"
+        ],
+        "creationTransaction": "0x1a8b67ceb40ca3938875af0e7883df870bcba627253303cbdc49e4fdbc2a47a9",
+        "creationBlock": 12405853,
+        "finalNonce": 3,
+        "rejectedTransaction": {
+          "transaction": "0xa17b8fc54055b8360db90d373e465ef2c0ed3ae506ecce0a34e2f68aa4865ff6",
+          "block": 12405862,
+          "blockHash": "0x33eb03e58089ed90fafedd04b15297a71aeda203b54784d1fcfc88435ebac3d3",
+          "transactionIndex": 131,
+          "gasUsed": 58264,
+          "safeTxHash": "0x878f7eba3450bcc548e2678ad09c8c85e01ae03b26092a547581f48122da881f",
+          "signers": [
+            "0x56ec02E81f5Cd36E49cA5382A5f55a00A4906F94",
+            "0xd4957eFe0D658A945D33e2D285D7ef103C3669de"
+          ],
+          "status": "reverted",
+          "logs": 0,
+          "safeNonceBefore": 0,
+          "safeNonceAfter": 0,
+          "approvedAfter": 0
+        }
       }
     ]
   }

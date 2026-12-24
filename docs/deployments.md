@@ -74,6 +74,28 @@ each one's inputs, topics, data, slot and stored word.
 gas figures are whole transactions under Sepolia's Glamsterdam rules; a Safe's includes the Safe's
 own execution. [gas.md](gas.md) compares them with mainnet's rules.
 
+### Safe thresholds on 24 December 2026
+
+Three Safe v1.4.1 wallets each called all three functions with the
+[example inputs](../testing/transaction-builder/). Each successful call used exactly the threshold
+number of signatures. For each approval, the event named the Safe and `approved` returned the block
+number below. Each block number links to the transaction.
+
+| Safe | `approveTransaction` | `approveValidatorKeys` | `approveProposal` | `approveTransaction` with one signature missing |
+| --- | --- | --- | --- | --- |
+| [1-of-3](https://eth-sepolia.blockscout.com/address/0xdeb567B2B90961A3B27556D49f55373bfE1281d4) | [12,405,820](https://eth-sepolia.blockscout.com/tx/0xe2f471db2af3b14a48913fbc811aa9fe2c8d6c8b88fab02439d394acf63f93b2) | [12,405,821](https://eth-sepolia.blockscout.com/tx/0x1a5fc1ce798834538187a3d5d4a5563194afc3fb5dcfa548ccf7936eb723a731) | [12,405,822](https://eth-sepolia.blockscout.com/tx/0x2eb2caa1fe92e99a788112adfda721c9d464609897876d19eed4bdce73e602dd) | Simulation only |
+| [2-of-3](https://eth-sepolia.blockscout.com/address/0xBB11e6aCb5B58BdfBB946963971a9912e0719056) | [12,405,858](https://eth-sepolia.blockscout.com/tx/0xc07dcd777722057dab4a05995341a45f774417afa937e328806f23e141aa2679) | [12,405,860](https://eth-sepolia.blockscout.com/tx/0x288d6602d25851a547a9f63abc59a9af32f7ecc84a88ff1eaba6b1e3ba3fa97f) | [12,405,861](https://eth-sepolia.blockscout.com/tx/0x3b516f41ef91a52aeb03f9ff78bb0a4273b58c49ff92fafe8c12e2cd0ba5618a) | [12,405,856](https://eth-sepolia.blockscout.com/tx/0xd482e3aac3f905acf8be855e6ec6aee6c2dd93a0e047a03c3509cb5324056b4f) |
+| [3-of-5](https://eth-sepolia.blockscout.com/address/0x5DB60df5621E633590368111c0385112D27652ab) | [12,405,863](https://eth-sepolia.blockscout.com/tx/0xd5552452d5af5936def8385f75e6d2ff0c37013c6b738116141fb05837a19392) | [12,405,864](https://eth-sepolia.blockscout.com/tx/0x0dc540e2eeefd047074ddb749eaeb0660a8af006fa448d924572a31b702cfdfc) | [12,405,865](https://eth-sepolia.blockscout.com/tx/0x3fc8b9a33474da93961d827a24f7ac7619775ee8e0fb6f00714181d7a4daa6bb) | [12,405,862](https://eth-sepolia.blockscout.com/tx/0xa17b8fc54055b8360db90d373e465ef2c0ed3ae506ecce0a34e2f68aa4865ff6) |
+
+Each of the three owners signed once for the 1-of-3 Safe. Each possible pair signed once for the
+2-of-3 Safe. The same three owners signed all three calls for the 3-of-5 Safe.
+
+With one signature missing, each Safe rejected each of the three calls in simulation with
+`GS020`. The two transactions sent below threshold reverted on Sepolia. Neither emitted a log
+or recorded an approval. Each Safe's nonce stayed at zero. The same Safe transaction then
+succeeded with the missing signature. The [record](../deployments/sepolia-v2.json) gives the
+Safe transaction hashes and signers for both attempts.
+
 ## Sepolia, version 1
 
 Version 1 recorded the caller's address and nothing about its code. It stays on Sepolia, and
