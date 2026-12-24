@@ -604,5 +604,14 @@
       "url": "https://eth-sepolia.blockscout.com/address/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e?tab=contract"
     },
     "etherscan": "not verified"
+  },
+  "releaseCheck": {
+    "tag": "v2.0.0",
+    "date": "2026-12-24",
+    "block": 12405924,
+    "blockHash": "0x1d1c3107713b10f36977021c3c3b2e4affc330cdb5aa600ebc4444642d64a908",
+    "address": "0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e",
+    "codeHash": "0xe0bc0d94e4ca9c5759bde20769e2f010fdf3577258b778dd1d5c69d89657dcff",
+    "check": "check(bytes32) through PublicNode and cast codehash through Tenderly returned the recorded code hash. The release build matches the deployment of 10 December. No second deployment was sent."
   }
 }

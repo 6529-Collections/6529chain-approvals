@@ -1,13 +1,11 @@
 # Changelog
 
-Nothing is released yet: there is no tag. Two builds run on Sepolia: version 1, the build of
+Two builds run on Sepolia, version 1, the build of
 commit `a56e2b7`, since 30 November 2026, and version 2, the build of commit `ae330e0`, since 10
 December 2026. Nothing is on Ethereum mainnet ([docs/deployments.md](docs/deployments.md)). The
 code hash of a release is in `test/snapshots/Approvals.code.json` at its tag.
 
-## Unreleased
-
-### Version 2
+## Version 2 (v2.0.0)
 
 - Each call records two facts about the caller's code, read during the call: its length and its
   first three bytes. Together they are `callerCodeFacts`, a `uint56` equal to
@@ -36,8 +34,8 @@ code hash of a release is in `test/snapshots/Approvals.code.json` at its tag.
   against 959. Version 2 is on Sepolia since block 12,310,538
   ([deployments/sepolia-v2.json](deployments/sepolia-v2.json)). Version 1 stays on Sepolia at
   `0x9B34487efDC7796998AB13635B832dD83b2b6b5E` as history
-  ([deployments/sepolia-v1.json](deployments/sepolia-v1.json)). The 6529 chain reads neither yet:
-  its reader is being built against version 2.
+  ([deployments/sepolia-v1.json](deployments/sepolia-v1.json)). The 6529 chain uses a separate rule to enable
+  the reader for version 2.
 - A cold `approveTransaction` from a contract wallet costs 28,565 gas in local Forge under the
   Cancun rules, 518 more than version 1's 28,047. In a batch of 200 approvals from one contract,
   one event costs 26,104 gas.
@@ -103,7 +101,7 @@ code hash of a release is in `test/snapshots/Approvals.code.json` at its tag.
 - Removed DELEGATION-TO-MULTISIG.md. It proposed another feature, a shared wallet that a Safe
   funds, and its limits were being read as limits on a Safe's delegate.
 
-### Version 1
+## Version 1 (Sepolia only)
 
 - `Approvals` records an approval from any caller. It refuses a delegatecall, a zero argument,
   a repeat and a call that sends ether. The 6529 chain decides which callers count. Before

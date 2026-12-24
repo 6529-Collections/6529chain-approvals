@@ -57,6 +57,10 @@ gave the same code hash at that block. How the deployment was run is the operato
 the record. It was not a full run of [deploying.md](deploying.md): there was no release tag and no
 release record.
 
+At Sepolia block 12,405,924 on 24 December 2026, `check(bytes32)` through PublicNode and
+`cast codehash` through Tenderly returned the code hash above for the v2.0.0 build. The
+[record](../deployments/sepolia-v2.json) keeps this check separate from the original deployment.
+
 ### Test approvals
 
 The operator sent four approvals on 10 December 2026, to show the event and the stored word on a
