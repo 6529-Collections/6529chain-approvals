@@ -918,6 +918,13 @@ Every other profile leaves `test/fork/` out, so `forge test`, coverage, the snap
 need no network. Repository variables `SEPOLIA_RPC_URL` and `MAINNET_RPC_URL` can name other
 endpoints for the workflow.
 
+When the default Sepolia endpoint returns no receipt for a recorded transaction, the checker
+asks `https://sepolia.drpc.org` for that receipt. It checks the second endpoint's chain ID and
+the receipt's transaction hash, block hash and success status. If neither endpoint has the
+receipt, the check fails. A receipt with no approval log fails without a second lookup.
+A custom Sepolia endpoint uses no fallback by default. Set `SEPOLIA_RECEIPTS_RPC_URL` or pass
+`--sepolia-receipts-rpc` to select a second endpoint, or pass an empty string to disable it.
+
 ## What is not tested
 
 - The Halmos proofs hold within the bounds in [Symbolic proofs](#symbolic-proofs). No other

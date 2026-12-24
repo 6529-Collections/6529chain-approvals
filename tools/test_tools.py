@@ -4860,6 +4860,7 @@ class LiveCheckTest(unittest.TestCase):
         "networkId": "0x" + "11" * 32,
         "changeId": "0x" + "22" * 32,
         "transaction": "0x" + "33" * 32,
+        "blockHash": "0x" + "55" * 32,
         "topics": [
             "0x" + "aa" * 32,
             "0x" + "00" * 12 + "2ac836ee061fadf0d94f9a3c3c9f5a021229b80b",
@@ -4931,7 +4932,7 @@ class LiveCheckTest(unittest.TestCase):
                     item for item in live_check.recorded_calls(record)
                     if query == "0x8286808f" + live_check.pad(item["wallet"]) + item["networkId"][2:] + item["changeId"][2:]
                 )
-                return "0x" + live_check.pad(held("transaction", entry["transaction"])["approved"])
+                return "0x" + live_check.pad((changed or {}).get("approved", entry["approved"]))
             raise AssertionError(method)
 
         return call
@@ -5171,6 +5172,7 @@ class LiveCheckTest(unittest.TestCase):
                 contextlib.redirect_stderr(printed),
             ):
                 live_check.os.environ.pop("GITHUB_STEP_SUMMARY", None)
+                live_check.os.environ.pop("SEPOLIA_RECEIPTS_RPC_URL", None)
                 code = live_check.main(["--sepolia-rpc", "sepolia", "--mainnet-rpc", "mainnet", "--json", str(out)])
             written = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
         return code, printed.getvalue(), written
@@ -5265,6 +5267,53 @@ class LiveCheckTest(unittest.TestCase):
         )
         self.assertIsNone(sepolia["testCalls"][0]["logs"])
         self.assertEqual((mainnet, seen), ({}, []))
+
+    def test_only_null_receipts_use_the_second_sepolia_endpoint(self) -> None:
+        from unittest.mock import Mock
+
+        tx = self.CALL["transaction"]
+        method = "eth_getTransactionReceipt"
+        inner = self.fake("0x6080")
+        receipt = dict(inner(method, [tx]), transactionHash=tx, blockHash=self.CALL["blockHash"], status="0x1")
+
+        def missing(name, params):
+            return None if name == method else inner(name, params)
+
+        fallback = Mock(side_effect=["0xaa36a7", receipt])
+        call = live_check.with_receipt_fallback(missing, fallback, self.RECORD)
+        _, _, found = live_check.run(self.RECORD, call, self.fake("0x", chain=1))
+        self.assertEqual(found, [])
+        self.assertEqual([c.args for c in fallback.call_args_list], [("eth_chainId", []), (method, [tx])])
+        for value in [None, {"logs": []}, receipt]:
+            fallback = Mock()
+            direct = live_check.with_receipt_fallback(lambda m, p: value, fallback, self.RECORD)
+            self.assertEqual(direct("eth_blockNumber" if value is None else method, [tx]), value)
+            fallback.assert_not_called()
+
+    def test_no_receipt_from_either_provider_still_fails(self) -> None:
+        from unittest.mock import Mock
+
+        inner = self.fake("0x6080")
+
+        def primary(method, params):
+            return None if method == "eth_getTransactionReceipt" else inner(method, params)
+
+        call = live_check.with_receipt_fallback(primary, Mock(side_effect=["0xaa36a7", None]), self.RECORD)
+        _, mainnet, found = live_check.run(self.RECORD, call, self.fake("0x", chain=1))
+        self.assertEqual(mainnet, {})
+        self.assertIn("transaction receipt unavailable", found[0])
+
+    def test_the_second_endpoint_must_hold_the_recorded_success_on_sepolia(self) -> None:
+        from unittest.mock import Mock
+
+        tx = self.CALL["transaction"]
+        receipt = {"transactionHash": tx, "blockHash": self.CALL["blockHash"], "status": "0x1"}
+        for responses in [["0x1"], ["0xaa36a7", dict(receipt, transactionHash="0xff")],
+                          ["0xaa36a7", dict(receipt, blockHash="0xff")], ["0xaa36a7", dict(receipt, status="0x0")]]:
+            with self.subTest(responses=responses):
+                call = live_check.with_receipt_fallback(lambda m, p: None, Mock(side_effect=responses), self.RECORD)
+                with self.assertRaises(live_check.EndpointError):
+                    call("eth_getTransactionReceipt", [tx])
 
     def test_approved_that_returns_no_word_is_named(self) -> None:
         inner = self.fake("0x6080")
