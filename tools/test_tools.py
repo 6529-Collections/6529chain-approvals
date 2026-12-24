@@ -4925,7 +4925,13 @@ class LiveCheckTest(unittest.TestCase):
             if method == "eth_call":
                 if params[0]["to"] == live_check.SAFE:
                     return safe_returns
-                return "0x" + live_check.pad(held("changeId", "0x" + params[0]["data"][-64:])["approved"])
+                # Several Safes approve the same example on the same network.
+                query = params[0]["data"]
+                entry = next(
+                    item for item in live_check.recorded_calls(record)
+                    if query == "0x8286808f" + live_check.pad(item["wallet"]) + item["networkId"][2:] + item["changeId"][2:]
+                )
+                return "0x" + live_check.pad(held("transaction", entry["transaction"])["approved"])
             raise AssertionError(method)
 
         return call

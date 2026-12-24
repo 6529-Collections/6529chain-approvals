@@ -46,6 +46,11 @@ For each call, `testCalls` holds the wallet, inputs, `changeId`, transaction, bl
 topics, data, code facts, mapping root, slot, stored word, what `approved` returns, and gas used.
 `python tools/live_check.py` compares them with the chain.
 
+The Sepolia v2 record also has `safeTests` for 24 December 2026. It lists the test Safes,
+their owners, thresholds and creation transactions, the simulation results and the two
+transactions that reverted. Match each reverted transaction to the successful call in
+`testCalls.calls` by `safeTxHash`. The Ethereum transaction hashes differ.
+
 ## Format
 
 The values below are placeholders, apart from the compiler settings, the runtime length, the
