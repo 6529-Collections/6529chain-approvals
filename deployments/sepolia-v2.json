@@ -591,5 +591,18 @@
         }
       }
     ]
+  },
+  "sourceVerification": {
+    "date": "2026-12-24",
+    "sourcify": {
+      "creationMatch": "exact_match",
+      "runtimeMatch": "exact_match",
+      "url": "https://sourcify.dev/server/v2/contract/11155111/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e"
+    },
+    "blockscout": {
+      "isFullyVerified": true,
+      "url": "https://eth-sepolia.blockscout.com/address/0x9636A7BD8Fa653d9CB1A718B7CccEeb97215603e?tab=contract"
+    },
+    "etherscan": "not verified"
   }
 }

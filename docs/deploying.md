@@ -25,7 +25,9 @@ What has been run so far:
   tag and no release record, so the approved values were those of the commit's own snapshots, and
   the build was the operator's checkout, not a fresh clone of a tag. Version 1's check after the
   deployment read through the endpoint that sent it. Version 2's read through a second provider.
-- Step 7, source verification, has not run.
+- On 24 December 2026, Sourcify and Blockscout verified the source of version 2 on Sepolia
+  from the Solidity standard JSON input. [The record](deployments.md#sepolia-version-2) gives
+  both results. Etherscan remains unverified.
 - No Safe has deployed the contract on a live network, and no step has run on mainnet.
 
 Each record under [`deployments/`](../deployments/README.md) says what its operator did.

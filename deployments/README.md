@@ -51,6 +51,9 @@ their owners, thresholds and creation transactions, the simulation results and t
 transactions that reverted. Match each reverted transaction to the successful call in
 `testCalls.calls` by `safeTxHash`. The Ethereum transaction hashes differ.
 
+The top-level `sourceVerification` field gives the later results and their date.
+`deployment.sourceVerification` keeps the results at deployment.
+
 ## Format
 
 The values below are placeholders, apart from the compiler settings, the runtime length, the
