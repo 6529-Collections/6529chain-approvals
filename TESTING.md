@@ -33,7 +33,9 @@ tests: a call made there records nothing in the second version.
 
 The contract has the same address on every network, Ethereum mainnet included. It is not deployed
 on mainnet. Check that Safe{Wallet} and your browser wallet show Sepolia before you sign anything.
-On mainnet the same call costs real ether.
+The Safe{Wallet} Transaction Builder loads a batch file from another network after one warning
+("This batch is from another Chain (11155111)!") and keeps the batch loaded. If the builder says
+the batch is from another chain, stop. On mainnet the same call costs real ether.
 
 ## Where the files are, and where to report
 
@@ -43,9 +45,11 @@ and reports go to its issues.
 
 ## What you need
 
-- A Safe on Sepolia. In Safe{Wallet}, switch the network to Sepolia and create a Safe. One owner
-  is enough. A Safe with several owners and a threshold of 2 or more also tests signing by more
-  than one owner.
+- A Safe of version 1.3.0 or later on Sepolia, created on Sepolia for this test. Safe added the
+  chain ID to its EIP-712 domain in 1.3.0; a signature from an older Safe holds on any network
+  where the same Safe has the same owners and nonce. In Safe{Wallet}, switch the network to
+  Sepolia and create a Safe. One owner is enough. A Safe with several owners and a threshold of 2
+  or more also tests signing by more than one owner.
 - Sepolia ether in the owner account that executes the transaction. A Sepolia faucet gives it.
 - `safeTxGas` and `gasPrice` both left at 0, Safe{Wallet}'s defaults. They are fields of the Safe
   transaction that the owners sign. They are not the gas limit or the fee of the Ethereum
@@ -71,9 +75,11 @@ Every file uses the example network id `0x1111...1111`, 32 bytes of `0x11`.
 | `approve-proposal.json` | `approveProposal`, kind 3 | `approvalDigest` 32 bytes of `0x55` |
 
 The files follow the Transaction Builder's batch file format version `1.0`, the `version` field,
-with the builder's checksum in `meta.checksum`. They were written by `tools/make_tx_builder.py` to
-match the files the builder exports, and have not yet been loaded into the builder. If the builder
-rejects a file, or warns that it was changed, report it with the builder's exact message.
+with the builder's checksum in `meta.checksum` (which detects edits, not origin: anyone can
+compute it). They were written by `tools/make_tx_builder.py` to match the files the builder
+exports, and have not yet been loaded into the builder. If the builder rejects a file, or warns
+that it was changed, report it with the builder's exact message. If it warns that the batch is
+from another chain, stop and switch Safe{Wallet} to Sepolia before continuing.
 
 ## Make your Safe approve
 
